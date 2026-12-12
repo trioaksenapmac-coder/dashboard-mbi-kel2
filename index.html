@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Transportasi & Logistik</title>
+<meta name="claude:search" content="Dashboard kinerja keuangan lima emiten transportasi dan logistik Indonesia periode 2021 sampai 2025, bertema gelap dengan grafik neon, logo perusahaan, dan stiker 3D. Pengguna memfilter perusahaan dan tahun, melihat KPI, tujuh pertanyaan analisis beserta temuan, serta memutar video profil perusahaan dalam satu layar presentasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal presentation board for a finance course; precise, calm wording, bold numbers.
+   IDEA: a control-room screen: seven analysis tiles, each answered by one short finding, beside a video wall of the five companies.
+   PICTURE: a 2400x1350 stage scaled to the screen, tilted 3D transport stickers on a near-black ground with neon charts.
+   COLOUR and TYPE: black #07070F, tiles #111120, five validated entity hues, yellow #FFD23F for key numbers; Space Grotesk + Inter.
+   LAYOUT: header / filters / [KPI + 4x2 tiles | video & profiles] / conclusion / credits. Below 1100px it reflows to one column. */
+:root{color-scheme:dark;--bg:#07070f;--panel:#111120;--panel2:#171730;--line:rgba(255,255,255,.08);--ink:#ecebff;--mute:#a3a1c8;--hl:#ffd23f;--neg:#ff4d6d;--pos:#22e1a8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+body{overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.12;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"><main id="board">
+
+<style>
+#stage{position:relative;width:100%;min-height:100vh;overflow:hidden}
+#board{position:absolute;top:0;left:0;width:2400px;height:1350px;transform-origin:0 0;display:flex;flex-direction:column;gap:14px;padding:24px 32px 18px;
+ background:radial-gradient(1100px 600px at 4% -10%,rgba(128,96,255,.24),transparent 60%),radial-gradient(1000px 600px at 98% 0%,rgba(0,175,201,.2),transparent 60%),radial-gradient(1100px 700px at 50% 118%,rgba(240,40,127,.13),transparent 60%),var(--bg)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:28px;height:112px}
+.hd h1{font-size:42px;background:linear-gradient(90deg,#fff 0%,#dcd3ff 50%,#8ff0fb 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .em{margin-top:10px;font-size:15px;color:#c9c7ea}
+.hd .em b{color:#fff;font-weight:600}
+.brand{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.stks{display:flex;align-items:flex-end;gap:16px;height:64px}
+.stk{display:block;width:auto;transform:rotate(var(--r,0deg));filter:drop-shadow(0 8px 10px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(90,120,255,.35));transition:transform .25s}
+.stk:hover{transform:rotate(calc(var(--r,0deg)*-1)) scale(1.08)}
+.stks .stk{height:60px;animation:bob 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{50%{translate:0 -4px}}
+.logos{display:flex;gap:10px}
+.logos img{height:38px;width:auto;display:block;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 6px 18px -8px rgba(0,0,0,.8)}
+</style>
+<header class="hd">
+ <div>
+  <h1>Dashboard Kinerja Keuangan Industri Transportasi &amp; Logistik Indonesia 2021–2025</h1>
+  <p class="em" style="margin-bottom:0">Lima emiten Bursa Efek Indonesia: <b>PT Garuda Indonesia (Persero) Tbk (GIAA)</b> · <b>PT Samudera Indonesia Tbk (SMDR)</b> · <b>PT Blue Bird Tbk (BIRD)</b> · <b>PT Adi Sarana Armada Tbk (ASSA)</b> · <b>PT Indomobil Multi Jasa Tbk (IMJS)</b></p>
+ </div>
+ <div class="brand">
+  <div class="stks" aria-hidden="true">
+   <img class="stk" src="stickers/n_plane.png" alt="" style="--r:-9deg;--d:0s">
+   <img class="stk" src="stickers/n_ship.png" alt="" style="--r:6deg;--d:.6s">
+   <img class="stk" src="stickers/n_truck.png" alt="" style="--r:-5deg;--d:1.2s">
+   <img class="stk" src="stickers/van.png" alt="" style="--r:7deg;--d:1.8s">
+   <img class="stk" src="stickers/n_scooter.png" alt="" style="--r:-7deg;--d:2.4s">
+  </div>
+  <div class="logos">
+   <img src="logos/garuda.png" alt="Garuda Indonesia"><img src="logos/samudera.png" alt="Samudera Indonesia"><img src="logos/bluebird.png" alt="Blue Bird"><img src="logos/assa.png" alt="Adi Sarana Armada"><img src="logos/imj.png" alt="Indomobil Multi Jasa">
+  </div>
+ </div>
+</header>
+
+<style>
+.bar{display:flex;align-items:center;gap:8px 14px;height:46px;flex-wrap:wrap}
+.bar .l{font-size:13px;color:var(--mute)}
+.chips,.years{display:flex;gap:7px}
+.chip,.yr,.btn{font:600 14px Inter,sans-serif;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:0 14px;height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.chip[aria-pressed=false]{opacity:.35}
+.chip[aria-pressed=false] i{box-shadow:none}
+.yr[aria-pressed=true]{background:linear-gradient(135deg,#8060ff,#f0287f);border-color:transparent;box-shadow:0 0 16px rgba(240,40,127,.45)}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;height:40px}
+.sp{flex:1}
+</style>
+<nav class="bar" aria-label="Filter">
+ <span class="l">Perusahaan</span><div class="chips" id="chips"></div>
+ <span class="l">Tahun</span><div class="years" id="years"></div>
+ <button class="reset" id="reset" type="button">Atur ulang</button>
+ <span class="sp"></span>
+ <button class="btn" type="button" id="openData">Rekomendasi &amp; tabel data</button>
+ <button class="btn" type="button" id="fs">⛶ Layar penuh</button>
+</nav>
+
+<style>
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:16px}
+.main{min-height:0;display:flex;flex-direction:column;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;height:104px;flex:none}
+.kpi{position:relative;background:radial-gradient(160px 110px at 100% 100%,color-mix(in srgb,var(--g) 30%,transparent),transparent 70%),linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font:700 30px/1.1 'Space Grotesk';margin:5px 0 4px;white-space:nowrap}
+.kpi .d{font-size:13px;font-weight:600;white-space:nowrap}
+.kpi>svg{position:absolute;right:14px;bottom:12px;width:118px;height:30px}
+.kpi .stk{position:absolute;top:-16px;right:14px;height:54px}
+.up{color:var(--pos)}.dn{color:var(--neg)}.flat{color:var(--mute)}
+</style>
+<div class="body">
+<div class="main">
+<section class="kpis" id="kpis" aria-label="Ringkasan indikator"></section>
+
+<style>
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}
+.pn{min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;box-shadow:0 0 0 1px rgba(128,96,255,.05),0 18px 36px -24px rgba(0,0,0,.9)}
+.pn.wide{grid-column:span 2}
+.ph{display:flex;align-items:center;gap:10px;min-height:40px}
+.qn{font:700 13px 'Space Grotesk';color:#0b0b14;background:var(--hl);border-radius:8px;padding:3px 8px;box-shadow:0 0 14px rgba(255,210,63,.5);flex:none}
+.ph h2{font-size:18px;flex:1}
+.ph .stk{height:54px;margin:-16px -4px -10px 0;flex:none}
+.ph .stk+.stk{margin-left:-10px}
+.sr{display:flex;align-items:center;gap:10px;min-height:28px}
+.sub{font-size:12.5px;color:var(--mute);flex:1}
+.seg{display:flex;background:#0b0b18;border:1px solid var(--line);border-radius:99px;padding:2px;flex:none}
+.seg button{border:0;background:none;color:var(--mute);font:600 12px Inter;padding:5px 11px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#2d2d5c;color:#fff}
+.pb{position:relative;min-height:0}
+.pb>.ch{position:absolute;inset:0}
+.pb>.ch.off{visibility:hidden;pointer-events:none}
+.pn.wide .pb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.pn.wide .pb>.ch{position:relative;inset:auto;height:100%}
+.fd{margin:0;padding:10px 14px;border-radius:12px;background:rgba(255,210,63,.06);border:1px solid rgba(255,210,63,.2);font-size:14px;line-height:1.45;color:#ecebff}
+.fd .lb{display:flex;align-items:center;gap:6px;font:700 12px 'Space Grotesk';color:var(--hl);margin-bottom:3px}
+.fd .lb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hl);box-shadow:0 0 8px var(--hl)}
+.fd strong{color:var(--hl);font-weight:700}
+</style>
+<section class="grid">
+ <article class="pn wide">
+  <div class="ph"><span class="qn">Q1</span><h2>Siapa yang mendominasi pendapatan industri?</h2><img class="stk" src="stickers/n_conveyor.png" alt="" style="--r:-8deg"><img class="stk" src="stickers/n_containers.png" alt="" style="--r:7deg"></div>
+  <div class="sr"><span class="sub">Pendapatan tahunan per emiten (kiri) dan pangsa pendapatan <span class="yrlbl"></span> (kanan), dalam Rp triliun</span></div>
+  <div class="pb"><div class="ch" id="c_rev"></div><div class="ch" id="c_share"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Pendapatan gabungan meningkat dari <strong>Rp40,1 T</strong> (2021) menjadi <strong>Rp83,7 T</strong> (2025) dengan CAGR 20,2%. Garuda Indonesia menguasai <strong>63,3%</strong> pendapatan industri pada 2025.</div>
+ </article>
+ <article class="pn">
+  <div class="ph"><span class="qn">Q2</span><h2>Siapa yang benar-benar mencetak laba?</h2><img class="stk" src="stickers/n_boxes.png" alt="" style="--r:9deg"></div>
+  <div class="sr"><span class="sub">Laba (rugi) bersih tahunan, Rp triliun</span><div class="seg" data-for="ni"><button type="button" aria-pressed="true" data-v="all">Semua</button><button type="button" aria-pressed="false" data-v="noG">Tanpa Garuda</button></div></div>
+  <div class="pb"><div class="ch" id="c_ni"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Fluktuasi laba industri didorong oleh Garuda Indonesia, termasuk laba <strong>Rp54,5 T</strong> pada 2022 dari restrukturisasi utang (PKPU). Empat emiten lainnya <strong>selalu mencatatkan laba</strong>.</div>
+ </article>
+ <article class="pn">
+  <div class="ph"><span class="qn">Q3</span><h2>Kapan dampak pandemi paling terasa?</h2><img class="stk" src="stickers/n_virus.png" alt="" style="--r:-10deg"></div>
+  <div class="sr"><span class="sub">Indeks pendapatan kuartalan (Q1 2021 = 100)</span></div>
+  <div class="pb"><div class="ch" id="c_idx"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Pendapatan Garuda dan Blue Bird mencapai titik terendah pada <strong>Q3 2021</strong> (PPKM Darurat). Blue Bird pulih paling konsisten dengan pertumbuhan <strong>157%</strong> hingga 2025.</div>
+ </article>
+ <article class="pn">
+  <div class="ph"><span class="qn">Q4</span><h2>Bagaimana profitabilitas setiap emiten?</h2><img class="stk" src="stickers/n_laptop.png" alt="" style="--r:7deg"></div>
+  <div class="sr"><span class="sub">Margin laba bersih per tahun</span><div class="seg" data-for="q4"><button type="button" aria-pressed="true" data-v="c_heat">Peta panas</button><button type="button" aria-pressed="false" data-v="c_margin">Margin <span class="yrlbl"></span></button></div></div>
+  <div class="pb"><div class="ch" id="c_heat"></div><div class="ch off" id="c_margin"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Margin bersih Blue Bird <strong>paling stabil</strong> (10–12%). Margin Samudera turun dari <strong>28,3%</strong> (2022) menjadi 9,8% (2025) seiring normalisasi tarif kontainer.</div>
+ </article>
+ <article class="pn">
+  <div class="ph"><span class="qn">Q5</span><h2>Seberapa efisien penggunaan aset dan modal?</h2><img class="stk" src="stickers/n_forklift.png" alt="" style="--r:-7deg"></div>
+  <div class="sr"><span class="sub">Garuda dikecualikan karena berada di luar skala</span><div class="seg" data-for="q5"><button type="button" aria-pressed="true" data-v="c_roe">ROE</button><button type="button" aria-pressed="false" data-v="c_roa">ROA</button></div></div>
+  <div class="pb"><div class="ch" id="c_roe"></div><div class="ch off" id="c_roa"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Adi Sarana Armada mencatatkan efisiensi tertinggi pada 2025 dengan <strong>ROE 18,7%</strong> dan ROA 7,0%. ROA Indomobil Multi Jasa hanya <strong>0,1%</strong>.</div>
+ </article>
+ <article class="pn">
+  <div class="ph"><span class="qn">Q6</span><h2>Seberapa besar beban utang perusahaan?</h2><img class="stk" src="stickers/n_scale.png" alt="" style="--r:6deg"></div>
+  <div class="sr"><span class="sub">DER (kali); Garuda dikecualikan karena ekuitas negatif</span><div class="seg" data-for="q6"><button type="button" aria-pressed="true" data-v="c_der">DER</button><button type="button" aria-pressed="false" data-v="c_bs">Neraca <span class="yrlbl"></span></button></div></div>
+  <div class="pb"><div class="ch" id="c_der"></div><div class="ch off" id="c_bs"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Ekuitas Garuda sempat <strong>negatif Rp87,2 T</strong> (2021) sehingga DER 2025 mencapai <strong>79,9x</strong>. Blue Bird memiliki struktur modal paling konservatif (DER 0,53x).</div>
+ </article>
+ <article class="pn">
+  <div class="ph"><span class="qn">Q7</span><h2>Bagaimana pengaruh pelemahan rupiah?</h2><img class="stk" src="stickers/n_coins.png" alt="" style="--r:-6deg"></div>
+  <div class="sr"><span class="sub">Emiten pelapor USD, indeks 2021 = 100</span><div class="seg" data-for="q7"><button type="button" aria-pressed="true" data-v="c_fx">Rp vs USD</button><button type="button" aria-pressed="false" data-v="c_kurs">Kurs</button></div></div>
+  <div class="pb"><div class="ch" id="c_fx"></div><div class="ch off" id="c_kurs"></div></div>
+  <div class="fd"><div class="lb">Temuan utama</div>Rupiah melemah sekitar <strong>15%</strong> terhadap dolar AS. Pendapatan Garuda 2025 turun <strong>5,9%</strong> dalam dolar, tetapi hanya 2,3% dalam rupiah.</div>
+ </article>
+</section>
+</div>
+
+<style>
+.vcol{min-height:0;display:flex;flex-direction:column;gap:12px;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid rgba(128,96,255,.35);border-radius:18px;padding:14px 16px;box-shadow:0 0 40px -18px rgba(128,96,255,.6)}
+.vh{display:flex;align-items:center;gap:10px}
+.vh h2{font-size:20px;flex:1}
+.vh .stk{height:54px;margin:-14px 0 -10px}
+.feat{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;flex:none;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+ background:radial-gradient(420px 260px at 78% 30%,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%),radial-gradient(360px 260px at 10% 110%,rgba(128,96,255,.45),transparent 70%),linear-gradient(135deg,#0b0b1c,#15153a);box-shadow:0 18px 40px -20px var(--c)}
+.feat .lg{position:absolute;left:22px;top:20px;height:44px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.feat .art{position:absolute;right:18px;top:26px;height:150px;transform:rotate(var(--r,0deg));filter:drop-shadow(0 12px 16px rgba(0,0,0,.6))}
+.feat .pl{position:absolute;left:50%;top:50%;width:78px;height:54px;margin:-27px 0 0 -39px;border-radius:16px;background:#ff2d3a;box-shadow:0 10px 30px rgba(255,45,58,.55);display:grid;place-items:center;transition:transform .2s}
+.feat .pl::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.feat:hover .pl{transform:scale(1.1)}
+.feat .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 16px;background:linear-gradient(0deg,rgba(3,3,10,.92),transparent)}
+.feat .cap h3{font-size:19px}
+.feat .cap p{margin:4px 0 0;font-size:13px;color:#c9c7ea}
+.yt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:none}
+.yt button{position:relative;aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);cursor:pointer;overflow:hidden;padding:0;
+ background:radial-gradient(90px 60px at 75% 25%,color-mix(in srgb,var(--c) 65%,transparent),transparent 75%),linear-gradient(135deg,#0d0d1f,#17173a)}
+.yt button img{position:absolute;left:6px;top:6px;height:16px;border-radius:4px}
+.yt button .mi{position:absolute;right:2px;bottom:6px;height:42px;transform:rotate(var(--r,0deg))}
+.yt button b{position:absolute;left:7px;bottom:5px;font:600 11px Inter;color:#fff;text-shadow:0 1px 4px #000}
+.yt button[aria-selected=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 0 18px -4px var(--c)}
+.vt{font:600 13px 'Space Grotesk';color:var(--mute)}
+.prof{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.pr{flex:1;min-height:0;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 12px;border-radius:12px;background:#0d0d1c;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.pr img{width:96px;height:auto;border-radius:8px}
+.pr h3{font-size:14.5px;display:flex;align-items:center;gap:7px}
+.pr h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
+.pr .sg{font-size:12px;color:var(--mute)}
+.pr dl{margin:0;display:grid;grid-template-columns:auto auto;gap:0 10px;font-size:12.5px;white-space:nowrap}
+.pr dt{color:var(--mute)}.pr dd{margin:0;text-align:right;font-weight:600}
+</style>
+<aside class="vcol" aria-label="Video profil dan profil singkat perusahaan">
+ <div class="vh"><h2>Video Profil Perusahaan</h2><img class="stk" src="stickers/monitor.png" alt="" style="--r:6deg"></div>
+ <a class="feat" id="feat" target="_blank" rel="noopener"></a>
+ <div class="yt" id="yt" role="tablist" aria-label="Pilih video perusahaan"></div>
+ <div class="vt">Profil singkat tahun <span class="yrlbl"></span></div>
+ <div class="prof" id="profiles"></div>
+</aside>
+</div>
+
+<style>
+.concl{display:flex;align-items:center;gap:16px;height:66px;padding:0 18px;border-radius:16px;background:linear-gradient(90deg,rgba(128,96,255,.22),rgba(0,175,201,.08));border:1px solid rgba(128,96,255,.4);flex:none}
+.concl .tag{font:700 14px 'Space Grotesk';color:#0b0b14;background:#c4b5ff;border-radius:8px;padding:4px 10px;flex:none}
+.concl p{margin:0;font-size:16px;color:#f0eeff;flex:1}
+.concl strong{color:#8ff0fb}
+.concl .stk{height:74px;margin:-20px 0 -12px}
+.cred{font-size:13px;color:#8e8cb4;text-align:center;flex:none}
+.cred b{color:#d9d7f5;font-weight:600}
+</style>
+<section class="concl">
+ <span class="tag">Kesimpulan</span>
+ <p>Pendapatan industri meningkat dua kali lipat, namun laba gabungan 2025 masih negatif. <strong>Blue Bird</strong> dan <strong>Adi Sarana Armada</strong> menunjukkan kinerja paling sehat dengan pertumbuhan konsisten, profitabilitas terjaga, dan utang terkendali. Garuda Indonesia mendominasi pendapatan, tetapi struktur modalnya masih lemah.</p>
+ <img class="stk" src="stickers/n_trophy.png" alt="" aria-hidden="true" style="--r:-7deg">
+</section>
+<p class="cred" style="margin:0">Disusun oleh <b>Kelompok 2 Managing Business Information (Transportation &amp; Logistics)</b>: Ajeng Leadiani Anes (2802446535), Caroline Natasya Fetterly (2802451806), Christiano Setiadi (2802419105), Marcellino Thio Frando (2802424912), Nicholas Laurensius Halim (2802428072), Stefen Raynard (2802437051)</p>
+</main></div>
+
+<style>
+dialog{background:#0f0f1f;color:var(--ink);border:1px solid rgba(128,96,255,.45);border-radius:18px;padding:22px;width:min(1100px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(3,3,10,.7);backdrop-filter:blur(4px)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+.dh h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.dh h2 img{height:40px}
+.x{background:var(--panel2);border:1px solid var(--line);border-radius:99px;width:40px;height:40px;cursor:pointer;font-size:18px}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cc{background:linear-gradient(160deg,rgba(128,96,255,.16),rgba(0,175,201,.06));border:1px solid rgba(128,96,255,.35);border-radius:14px;padding:14px}
+.cc h3{font-size:15px;margin-bottom:6px}
+.cc p{margin:0;font-size:13.5px;color:#dcdaf8}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+caption{text-align:left;color:var(--mute);margin-bottom:6px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--mute);font-weight:600}
+.dn2{font-size:12.5px;color:var(--mute);margin-top:12px}
+</style>
+<dialog id="dlgData" aria-labelledby="dataT">
+ <div class="dh"><h2 id="dataT"><img src="stickers/clipboard.png" alt="">Rekomendasi bagi Manajemen</h2><button class="x" type="button" data-close aria-label="Tutup">✕</button></div>
+ <div class="rec">
+  <div class="cc"><h3>Pemulihan pendapatan belum diikuti laba</h3><p>Pendapatan industri meningkat dua kali lipat dalam lima tahun, tetapi laba gabungan 2025 masih negatif. Pertumbuhan pendapatan perlu diimbangi disiplin biaya dan struktur modal yang sehat.</p></div>
+  <div class="cc"><h3>Garuda Indonesia: memperkuat armada dan permodalan</h3><p>Tantangan utama terletak pada armada yang belum beroperasi optimal dan ekuitas yang tipis. Prioritasnya adalah percepatan perawatan pesawat dan penguatan modal.</p></div>
+  <div class="cc"><h3>Samudera Indonesia: mengurangi ketergantungan pada tarif angkutan</h3><p>Laba 2022 bersifat siklikal. Diversifikasi ke logistik darat dan kontrak jangka panjang dapat meredam volatilitas tarif kontainer.</p></div>
+  <div class="cc"><h3>Indomobil Multi Jasa: menekan beban keuangan</h3><p>Kegiatan operasi menghasilkan laba, namun sebagian besar tergerus beban di luar operasi. Refinancing dan penurunan DER menjadi kunci peningkatan laba bersih.</p></div>
+  <div class="cc"><h3>Blue Bird dan Adi Sarana Armada: pertumbuhan yang sehat</h3><p>Pendapatan meningkat, margin terjaga, dan utang terkendali. Keduanya dapat menjadi tolok ukur bagi emiten lain di sektor ini.</p></div>
+ </div>
+ <div class="scroll"><table id="tbl"></table></div>
+ <p class="dn2">Catatan metodologi: laporan Garuda Indonesia dan Samudera Indonesia disajikan dalam USD dan dijabarkan ke rupiah menggunakan kurs rata-rata kuartal (laba rugi) dan kurs akhir periode (neraca). Neraca menggunakan posisi akhir tahun (Q4). Rincian laba kotor dan laba operasi Garuda Q4 2021 tidak tersedia, sehingga margin kotor dan operasi Garuda 2021 dihitung dari Q1–Q3.</p>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script>
+{
+const ROWS=[["ASSA",2021,"Q1",963171,220729,92169,-50172,41997,33117,null,null,null],["ASSA",2021,"Q2",1146929,246417,98428,-45874,52554,42325,null,null,null],["ASSA",2021,"Q3",1365385,207659,48493,-53164,-4671,-6029,null,null,null],["ASSA",2021,"Q4",1612609,381896,201825,-68578,133247,90168,4266439,1765508,6031947],["ASSA",2022,"Q1",1536303,346627,154800,-44572,110228,84830,null,null,null],["ASSA",2022,"Q2",1634193,276333,64044,-47559,16485,12422,null,null,null],["ASSA",2022,"Q3",1459251,234880,6558,-46847,-40289,-28202,null,null,null],["ASSA",2022,"Q4",1240347,224110,7754,-86957,-79203,-65344,4797580,2470857,7268437],["ASSA",2023,"Q1",1146314,297609,106262,-58678,47584,38542,null,null,null],["ASSA",2023,"Q2",1242506,271021,70185,-64685,5500,702,null,null,null],["ASSA",2023,"Q3",1071188,271144,64921,-36040,28881,26658,null,null,null],["ASSA",2023,"Q4",978514,272374,54821,-71966,-17145,-46472,4733321,2602476,7335797],["ASSA",2024,"Q1",1181858,339483,164157,-58746,105411,81442,null,null,null],["ASSA",2024,"Q2",1186070,337187,147876,-58847,89029,71383,null,null,null],["ASSA",2024,"Q3",1273571,399925,208642,-60739,147903,115368,null,null,null],["ASSA",2024,"Q4",1314392,428597,154789,-67566,87223,61917,4941578,2782585,7724163],["ASSA",2025,"Q1",1385236,418023,231522,-45656,185866,143765,null,null,null],["ASSA",2025,"Q2",1450536,453844,242700,-57398,185302,147045,null,null,null],["ASSA",2025,"Q3",1578983,524811,300442,-53901,246541,197777,null,null,null],["ASSA",2025,"Q4",1574731,506004,203194,-58922,144272,107995,5279491,3193604,8473095],["BIRD",2021,"Q1",480052,83291,-46601,2652,-43949,-28321,null,null,null],["BIRD",2021,"Q2",565516,125368,-7127,2606,-4521,-1739,null,null,null],["BIRD",2021,"Q3",404281,67240,-54921,10645,-44276,-36265,null,null,null],["BIRD",2021,"Q4",770992,218068,92501,25899,118400,75045,1450558,5147579,6598137],["BIRD",2022,"Q1",673982,173224,34922,25358,60280,47687,null,null,null],["BIRD",2022,"Q2",874079,266961,118855,9769,128624,100287,null,null,null],["BIRD",2022,"Q3",960761,297129,133357,14695,148052,116184,null,null,null],["BIRD",2022,"Q4",1081278,335115,132778,14705,147483,99869,1542469,5350691,6893160],["BIRD",2023,"Q1",1046017,326344,144902,24762,169664,125851,null,null,null],["BIRD",2023,"Q2",1045990,336869,150356,23983,174339,138537,null,null,null],["BIRD",2023,"Q3",1137384,362314,130753,-456,130297,103936,null,null,null],["BIRD",2023,"Q4",1193081,378607,114945,5851,120796,94744,1948786,5631438,7580224],["BIRD",2024,"Q1",1120249,345655,113454,34671,148125,117289,null,null,null],["BIRD",2024,"Q2",1207451,393144,157757,30404,188161,149180,null,null,null],["BIRD",2024,"Q3",1336180,440893,185501,37849,223350,175743,null,null,null],["BIRD",2024,"Q4",1376067,449807,177392,18590,195982,150487,2445967,5994988,8440955],["BIRD",2025,"Q1",1301713,426695,168193,44224,212417,166899,null,null,null],["BIRD",2025,"Q2",1368188,459397,194244,27393,221637,172172,null,null,null],["BIRD",2025,"Q3",1449597,440978,151181,37450,188631,148940,null,null,null],["BIRD",2025,"Q4",1585808,487419,173757,28272,202029,155400,3325713,6326236,9651949],["GIAA",2021,"Q1",5008090,-4295708,-4951873,-1156856,-6108729,-5466035,null,null,null],["GIAA",2021,"Q2",4955713,-5138186,-5835983,-2159607,-7995590,-7443663,null,null,null],["GIAA",2021,"Q3",3483899,-7218932,-7807867,-3501004,-11308871,-11002219,null,null,null],["GIAA",2021,"Q4",5672856,null,null,null,-39388816,-35770448,189817726,-87184442,102633284],["GIAA",2022,"Q1",5023341,-2022415,-2527542,-1161823,-3689365,-3215555,null,null,null],["GIAA",2022,"Q2",7698524,-1294251,-2546310,64611298,62064988,58013156,null,null,null],["GIAA",2022,"Q3",9367864,428748,-226866,-1071207,-1298073,-923243,null,null,null],["GIAA",2022,"Q4",9255114,289101,-827825,1110642,282817,618719,122231602,-24148645,98082957],["GIAA",2023,"Q1",9185120,633282,-33446,-1968527,-2001973,-1676164,null,null,null],["GIAA",2023,"Q2",11785487,2566063,1927319,-1602329,324990,500351,null,null,null],["GIAA",2023,"Q3",12747943,2374059,1729518,-1630383,99135,65651,null,null,null],["GIAA",2023,"Q4",10992814,1821304,1075062,4201782,5276844,5064641,123487898,-19774522,103713376],["GIAA",2024,"Q1",11152264,901905,141891,-1720214,-1578323,-1359899,null,null,null],["GIAA",2024,"Q2",14707131,1822882,934456,-1131808,-197352,-219045,null,null,null],["GIAA",2024,"Q3",14872971,2648841,1778083,-2332866,-554783,-462325,null,null,null],["GIAA",2024,"Q4",13498206,2890517,2032663,-980536,1052127,945211,128819412,-21849357,106970055],["GIAA",2025,"Q1",11836660,867318,85188,-1536807,-1451619,-1242061,null,null,null],["GIAA",2025,"Q2",13612456,1438112,631707,-1845923,-1214216,-1104496,null,null,null],["GIAA",2025,"Q3",13787058,1805508,982229,-1791253,-809024,-621034,null,null,null],["GIAA",2025,"Q4",13771724,1168915,173259,-2550619,-2377360,-2310508,123174658,1542466,124717124],["IMJS",2021,"Q1",978684,330462,21519,-60590,-39071,-42498,null,null,null],["IMJS",2021,"Q2",976684,310567,54927,59,54986,42996,null,null,null],["IMJS",2021,"Q3",993352,354103,24039,-43279,-19240,-21627,null,null,null],["IMJS",2021,"Q4",1090700,407911,104455,-169233,-64778,-59429,20865411,3810117,24675528],["IMJS",2022,"Q1",1230515,544649,142151,-44278,97873,72169,null,null,null],["IMJS",2022,"Q2",1175412,516301,80385,-28537,51848,33157,null,null,null],["IMJS",2022,"Q3",1191973,516772,67672,-59319,8353,-2617,null,null,null],["IMJS",2022,"Q4",1227534,412435,169638,-153496,16142,-11329,22506428,4423031,26929459],["IMJS",2023,"Q1",1273770,516592,168677,-72659,96018,72458,null,null,null],["IMJS",2023,"Q2",1256133,545265,122466,-54225,68241,33552,null,null,null],["IMJS",2023,"Q3",1300054,522860,131164,-180583,-49419,-46038,null,null,null],["IMJS",2023,"Q4",1324412,525012,175772,45392,221164,209630,23973773,4737788,28711561],["IMJS",2024,"Q1",1379799,550796,213153,-148622,64531,30913,null,null,null],["IMJS",2024,"Q2",1333474,528000,266457,-187145,79312,26872,null,null,null],["IMJS",2024,"Q3",1345718,499215,98220,-102955,-4735,-23099,null,null,null],["IMJS",2024,"Q4",1346035,525228,83175,6810,89985,95615,24713691,4696931,29410622],["IMJS",2025,"Q1",1392720,532430,172087,-124932,47155,13520,null,null,null],["IMJS",2025,"Q2",1376691,527315,191624,-110412,81212,36277,null,null,null],["IMJS",2025,"Q3",1460091,576834,133482,-132207,1275,-19464,null,null,null],["IMJS",2025,"Q4",1555666,557616,132476,-108366,24110,-11158,27808191,5093443,32901634],["SMDR",2021,"Q1",1813266,440372,301152,-1427,299725,294662,null,null,null],["SMDR",2021,"Q2",2108503,452581,285716,-26892,258824,238952,null,null,null],["SMDR",2021,"Q3",2425991,726482,588036,6354,594390,583397,null,null,null],["SMDR",2021,"Q4",3283496,1096837,892015,-7853,884162,872615,6383823,5447764,11831587],["SMDR",2022,"Q1",3587817,1437847,1292279,-4964,1287315,1275840,null,null,null],["SMDR",2022,"Q2",4385220,1561738,1343711,-39132,1304579,1283120,null,null,null],["SMDR",2022,"Q3",4523523,1545579,1382353,-67943,1314410,1281499,null,null,null],["SMDR",2022,"Q4",4625181,1295630,1027505,-12618,1014887,999646,7974569,10169818,18144387],["SMDR",2023,"Q1",3163283,796936,640123,10262,650385,640120,null,null,null],["SMDR",2023,"Q2",2824251,567381,347938,180090,528028,489565,null,null,null],["SMDR",2023,"Q3",2705973,416819,245758,68409,314167,268147,null,null,null],["SMDR",2023,"Q4",3078646,561038,349930,-42110,307820,272336,8809467,10567881,19377348],["SMDR",2024,"Q1",2449805,396456,216414,23147,239561,218721,null,null,null],["SMDR",2024,"Q2",2710892,456073,278288,29634,307922,267482,null,null,null],["SMDR",2024,"Q3",3248453,879958,662803,-119344,543459,496550,null,null,null],["SMDR",2024,"Q4",3284250,635429,371606,-118978,252628,237931,9074587,11753217,20827804],["SMDR",2025,"Q1",2963448,604117,407905,3862,411767,380971,null,null,null],["SMDR",2025,"Q2",3267227,588573,395157,-24691,370466,338638,null,null,null],["SMDR",2025,"Q3",3151056,575610,376443,-5032,371411,331767,null,null,null],["SMDR",2025,"Q4",3835902,659125,363278,-95937,267341,250289,10955545,12980688,23936233]];
+const KURS=[[2021,"Q1",14481,14184.39],[2021,"Q2",14496,14417.34],[2021,"Q3",14307,14382.87],[2021,"Q4",14269,14265.97],[2022,"Q1",14349,14346.03],[2022,"Q2",14848,14565.65],[2022,"Q3",15247,14940.23],[2022,"Q4",15731,15571.52],[2023,"Q1",15062,15232.58],[2023,"Q2",15026,14865.94],[2023,"Q3",15526,15221.92],[2023,"Q4",15416,15628.51],[2024,"Q1",15853,15663.71],[2024,"Q2",16421,16183.87],[2024,"Q3",15138,15800.66],[2024,"Q4",16162,15796.52],[2025,"Q1",16588,16358.83],[2025,"Q2",16233,16507.2],[2025,"Q3",16680,16371.11],[2025,"Q4",16782,16667.84]];
+
+const CO=[
+ {t:'GIAA',n:'Garuda Indonesia',sn:'Garuda',full:'PT Garuda Indonesia (Persero) Tbk',logo:'garuda',c:'#00AFC9',seg:'Maskapai penerbangan · pelapor USD',yt:'https://www.youtube.com/watch?v=n8SfoIPDkZc'},
+ {t:'SMDR',n:'Samudera Indonesia',sn:'Samudera',full:'PT Samudera Indonesia Tbk',logo:'samudera',c:'#EE6A12',seg:'Pelayaran kontainer & logistik · pelapor USD',yt:'https://www.youtube.com/watch?v=Wp80-aWAu18'},
+ {t:'BIRD',n:'Blue Bird',sn:'Blue Bird',full:'PT Blue Bird Tbk',logo:'bluebird',c:'#8060FF',seg:'Taksi & transportasi darat',yt:'https://www.youtube.com/watch?v=YPrWObBdE7Q'},
+ {t:'ASSA',n:'Adi Sarana Armada',sn:'Adi Sarana',full:'PT Adi Sarana Armada Tbk',logo:'assa',c:'#F0287F',seg:'Sewa kendaraan, logistik & lelang',yt:'https://www.youtube.com/watch?v=QV2rps1Sl-A'},
+ {t:'IMJS',n:'Indomobil Multi Jasa',sn:'Indomobil',full:'PT Indomobil Multi Jasa Tbk',logo:'imj',c:'#2DB865',seg:'Pembiayaan & sewa kendaraan',yt:'https://www.youtube.com/watch?v=odByi7PMN4M'}];
+const C=Object.fromEntries(CO.map(c=>[c.t,c])),C_BY_NAME=Object.fromEntries(CO.flatMap(c=>[[c.n,c],[c.sn,c]]));
+const YEARS=[2021,2022,2023,2024,2025],QS=['Q1','Q2','Q3','Q4'];
+const rec=ROWS.map(r=>({t:r[0],y:r[1],q:r[2],rev:r[3],gp:r[4],op:r[5],oth:r[6],ibt:r[7],ni:r[8],l:r[9],e:r[10],a:r[11]}));
+const K=Object.fromEntries(KURS.map(k=>[k[0]+k[1],{end:k[2],avg:k[3]}]));
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const A={};
+for(const c of CO)for(const y of YEARS){
+ const rs=rec.filter(r=>r.t===c.t&&r.y===y),s=f=>rs.reduce((x,r)=>x+(r[f]??0),0);
+ const part=f=>{const ok=rs.filter(r=>r[f]!=null);return ok.length?ok.reduce((x,r)=>x+r[f],0)/ok.reduce((x,r)=>x+r.rev,0):null};
+ const q4=rs.find(r=>r.q==='Q4');
+ A[c.t+y]={rev:s('rev'),ni:s('ni'),op:s('op'),ibt:s('ibt'),gm:part('gp'),om:part('op'),a:q4.a,l:q4.l,e:q4.e,partial:rs.some(r=>r.gp==null)};
+}
+const g=(t,y)=>A[t+y];
+const st={sel:new Set(CO.map(c=>c.t)),year:2025,noG:false};
+const sel=()=>CO.filter(c=>st.sel.has(c.t));
+
+const nf=(v,d=1)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=v=>v/1e6;
+const rp=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=1e6?`${s}Rp${nf(a/1e6,2)} T`:`${s}Rp${nf(a/1e3,1)} M`};
+const pct=v=>v==null?'—':`${v<0?'−':''}${nf(Math.abs(v)*100,1)}%`;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const HAS_EC=typeof echarts!=='undefined';
+const LG=(...a)=>HAS_EC?new echarts.graphic.LinearGradient(...a):a[4][1].color;
+const grad=c=>LG(0,0,0,1,[{offset:0,color:c},{offset:1,color:c+'55'}]);
+const gradH=c=>LG(0,0,1,0,[{offset:0,color:c+'66'},{offset:1,color:c}]);
+const AX={axisLine:{lineStyle:{color:'#3a3958'}},axisLabel:{color:'#a7a5cf',fontSize:12},splitLine:{lineStyle:{color:'rgba(255,255,255,.06)'}},axisTick:{show:false}};
+const TT={trigger:'axis',confine:true,backgroundColor:'rgba(16,16,32,.96)',borderColor:'rgba(255,255,255,.14)',textStyle:{color:'#ecebff',fontSize:13},axisPointer:{type:'shadow',shadowStyle:{color:'rgba(128,96,255,.10)'}}};
+const LEG={top:0,textStyle:{color:'#d3d1f5',fontSize:12},icon:'roundRect',itemWidth:11,itemHeight:8,itemGap:9,type:'plain',left:'center',width:'96%'};
+const base={backgroundColor:'transparent',animation:!reduceMotion,animationDuration:700,textStyle:{fontFamily:'Inter'}};
+const dot=c=>`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c};margin-right:6px"></span>`;
+const GRID={left:6,right:10,top:50,bottom:4,containLabel:true};
+
+const charts={};
+const stubChart=el=>({setOption(){},resize(){},getDom(){return el}});
+function mk(id){const el=document.getElementById(id);if(!HAS_EC){el.innerHTML='<p style="padding:14px;color:#a3a1c8">Grafik belum termuat. Periksa koneksi internet lalu muat ulang halaman.</p>';return charts[id]=stubChart(el)}
+ const ch=echarts.init(el,null,{renderer:'canvas'});charts[id]=ch;new ResizeObserver(()=>ch.resize()).observe(el);return ch}
+['c_rev','c_share','c_ni','c_idx','c_margin','c_heat','c_roa','c_roe','c_bs','c_der','c_kurs','c_fx'].forEach(mk);
+
+function drawRev(){
+ const s=sel();
+ charts.c_rev.setOption({...base,legend:{...LEG,data:s.map(c=>c.sn)},tooltip:{...TT,formatter:p=>{let tot=0;const rows=p.map(x=>{tot+=x.value;return `${dot(C_BY_NAME[x.seriesName].c)}${esc(x.seriesName)}: <b>Rp${nf(x.value,2)} T</b>`});return `<b>${p[0].axisValue}</b><br>${rows.join('<br>')}<br>Total: <b>Rp${nf(tot,2)} T</b>`}},
+  grid:GRID,xAxis:{type:'category',data:YEARS,...AX},yAxis:{type:'value',...AX,axisLabel:{...AX.axisLabel,formatter:v=>v+' T'}},
+  series:s.map((c,i)=>({name:c.sn,type:'bar',stack:'r',barMaxWidth:46,data:YEARS.map(y=>+T(g(c.t,y).rev).toFixed(3)),itemStyle:{color:grad(c.c),borderColor:'#111120',borderWidth:1.5,borderRadius:i===s.length-1?[6,6,0,0]:0,shadowBlur:12,shadowColor:c.c+'66'},emphasis:{focus:'series'}}))},true);
+}
+function drawShare(){
+ const s=sel(),y=st.year,tot=s.reduce((x,c)=>x+g(c.t,y).rev,0);
+ charts.c_share.setOption({...base,tooltip:{trigger:'item',confine:true,backgroundColor:'rgba(16,16,32,.96)',borderColor:'rgba(255,255,255,.14)',textStyle:{color:'#ecebff',fontSize:13},formatter:p=>`${esc(p.name)}<br><b>${rp(p.value*1e6)}</b> · ${nf(p.percent,1)}%`},
+  legend:{...LEG,orient:'vertical',top:'middle',right:4,left:'auto',width:'auto',type:'plain'},
+  series:[{type:'pie',radius:['50%','80%'],center:['36%','52%'],padAngle:2,itemStyle:{borderRadius:6,borderColor:'#111120',borderWidth:2},
+   label:{position:'inside',color:'#fff',fontSize:11,fontWeight:700,textShadowColor:'#000',textShadowBlur:4,formatter:p=>p.percent>=9?`${nf(p.percent,0)}%`:''},labelLine:{show:false},
+   data:s.map(c=>({name:c.sn,value:+T(g(c.t,y).rev).toFixed(3),itemStyle:{color:gradH(c.c),shadowBlur:16,shadowColor:c.c+'88'}}))}],
+  title:{text:`Rp${nf(T(tot),1)} T`,subtext:`total ${y}`,left:'36%',top:'center',textAlign:'center',itemGap:2,textStyle:{color:'#fff',fontSize:16,fontWeight:700,fontFamily:'Space Grotesk'},subtextStyle:{color:'#9b99c2',fontSize:11}}},true);
+}
+function drawNi(){
+ const s=sel().filter(c=>!(st.noG&&c.t==='GIAA'));
+ charts.c_ni.setOption({...base,legend:{...LEG,data:s.map(c=>c.sn)},tooltip:{...TT,formatter:p=>`<b>${p[0].axisValue}</b><br>`+p.map(x=>`${dot(C[x.seriesId].c)}${esc(x.seriesName)}: <b style="color:${x.value<0?'#ff4d6d':'#22e1a8'}">${rp(x.value*1e6)}</b>`).join('<br>')},
+  grid:GRID,xAxis:{type:'category',data:YEARS,...AX},yAxis:{type:'value',...AX,axisLabel:{...AX.axisLabel,formatter:v=>v+' T'}},
+  series:s.map(c=>({id:c.t,name:c.sn,color:c.c,type:'bar',barGap:'15%',barMaxWidth:20,data:YEARS.map(y=>+T(g(c.t,y).ni).toFixed(3)),
+   itemStyle:{color:p=>p.value<0?LG(0,1,0,0,[{offset:0,color:c.c},{offset:1,color:c.c+'44'}]):grad(c.c),borderRadius:3,shadowBlur:10,shadowColor:c.c+'77'},
+   markLine:{silent:true,symbol:'none',lineStyle:{color:'#ffffff55',type:'solid'},label:{show:false},data:[{yAxis:0}]}}))},true);
+}
+function drawIdx(){
+ const s=sel(),cats=[];YEARS.forEach(y=>QS.forEach(q=>cats.push(`${q} ${y}`)));
+ const series=s.map(c=>{const rs=rec.filter(r=>r.t===c.t);const b=rs[0].rev;return {id:c.t,name:c.sn,type:'line',smooth:.35,symbol:'circle',symbolSize:6,showSymbol:false,data:rs.map(r=>+(r.rev/b*100).toFixed(1)),lineStyle:{width:2.2,color:c.c,shadowBlur:10,shadowColor:c.c},itemStyle:{color:c.c,borderColor:'#111120',borderWidth:2},emphasis:{focus:'series'}}});
+ if(series.length){series[0].markArea={silent:true,itemStyle:{color:'rgba(255,77,109,.14)'},label:{color:'#ff8fa6',fontSize:10,position:'insideTop'},data:[[{name:'PPKM',xAxis:'Q3 2021'},{xAxis:'Q3 2021'}]]};
+  series[0].markLine={silent:true,symbol:'none',lineStyle:{color:'#ffd23f88',type:'dashed'},label:{color:'#ffd23f',fontSize:10,formatter:'PKPU Garuda',position:'insideEndTop'},data:[{xAxis:'Q2 2022'}]}}
+ charts.c_idx.setOption({...base,legend:{...LEG,data:s.map(c=>c.sn)},tooltip:{...TT,axisPointer:{type:'line',lineStyle:{color:'#ffffff44'}},formatter:p=>`<b>${p[0].axisValue}</b><br>`+p.map(x=>{const [q,y]=x.axisValue.split(' ');const r=rec.find(r=>r.t===x.seriesId&&r.y===+y&&r.q===q);return `${dot(C[x.seriesId].c)}${esc(x.seriesName)}: <b>${nf(x.value,0)}</b> · ${rp(r.rev)}`}).join('<br>')},
+  grid:GRID,xAxis:{type:'category',data:cats,boundaryGap:false,...AX,axisLabel:{...AX.axisLabel,interval:3,formatter:v=>v.split(' ')[1]}},yAxis:{type:'value',...AX},series},true);
+}
+function drawMargin(){
+ const s=sel(),y=st.year,M=[['Kotor','gm','#E6E3FF'],['Operasi','om','#9D97E6'],['Bersih','nm','#FFD23F']];
+ const val=(c,k)=>k==='nm'?g(c.t,y).ni/g(c.t,y).rev:g(c.t,y)[k];
+ charts.c_margin.setOption({...base,legend:{...LEG},tooltip:{...TT,formatter:p=>`<b>${esc(p[0].axisValue)} ${y}</b>${g(C_BY_NAME[p[0].axisValue].t,y).partial?' <span style="color:#9b99c2">(kotor &amp; operasi: Q1–Q3)</span>':''}<br>`+p.map(x=>`${dot(M.find(m=>m[0]===x.seriesName)[2])}Margin ${x.seriesName.toLowerCase()}: <b>${pct(x.value)}</b>`).join('<br>')},
+  grid:{...GRID,right:40},yAxis:{type:'category',data:s.map(c=>c.n),inverse:true,...AX,axisLabel:{...AX.axisLabel,formatter:v=>C_BY_NAME[v].t}},
+  xAxis:{type:'value',...AX,min:v=>Math.max(-1,Math.min(0,v.min)),max:v=>Math.min(1,Math.max(.4,v.max)),axisLabel:{...AX.axisLabel,formatter:v=>nf(v*100,0)+'%'}},
+  series:M.map(([n,k,col])=>({name:n,type:'bar',barGap:'20%',barMaxWidth:9,data:s.map(c=>{const v=val(c,k);return {value:v==null?null:+v.toFixed(4),itemStyle:{color:gradH(col),borderRadius:3,shadowBlur:k==='nm'?12:0,shadowColor:'#ffd23f88'}}}),
+   label:{show:k==='nm',position:'right',color:'#ffd23f',fontSize:10,formatter:p=>pct(p.value)}}))},true);
+}
+function drawHeat(){
+ const s=sel(),data=[];s.forEach((c,i)=>YEARS.forEach((y,j)=>{const v=g(c.t,y).ni/g(c.t,y).rev;data.push([j,i,+(v*100).toFixed(1)])}));
+ charts.c_heat.setOption({...base,tooltip:{trigger:'item',confine:true,backgroundColor:'rgba(16,16,32,.96)',borderColor:'rgba(255,255,255,.14)',textStyle:{color:'#ecebff',fontSize:12},formatter:p=>`${esc(s[p.value[1]].n)} ${YEARS[p.value[0]]}<br>Margin bersih: <b>${pct(p.value[2]/100)}</b>`},
+  grid:{left:6,right:6,top:4,bottom:4,containLabel:true},xAxis:{type:'category',data:YEARS,...AX,splitArea:{show:false}},yAxis:{type:'category',data:s.map(c=>c.t),inverse:true,...AX},
+  visualMap:{show:false,type:'continuous',min:-30,max:30,inRange:{color:['#ff2e63','#7a2a52','#2a2a40','#1d6f8f','#2ee6ff']}},
+  series:[{type:'heatmap',data,label:{show:true,color:'#fff',fontSize:11,fontWeight:600,formatter:p=>pct(p.value[2]/100)},itemStyle:{borderColor:'#111120',borderWidth:3,borderRadius:5},emphasis:{itemStyle:{shadowBlur:14,shadowColor:'#ffd23f'}}}]},true);
+}
+function ratioBars(id,fn){
+ const s=sel().filter(c=>c.t!=='GIAA');
+ charts[id].setOption({...base,legend:{...LEG,data:s.map(c=>c.sn)},tooltip:{...TT,formatter:p=>`<b>${p[0].axisValue}</b><br>`+p.map(x=>`${dot(C[x.seriesId].c)}${esc(x.seriesName)}: <b>${pct(x.value)}</b>`).join('<br>')},
+  grid:GRID,xAxis:{type:'category',data:YEARS,...AX},yAxis:{type:'value',...AX,axisLabel:{...AX.axisLabel,formatter:v=>nf(v*100,0)+'%'}},
+  series:s.map(c=>({id:c.t,name:c.sn,color:c.c,type:'bar',barGap:'15%',barMaxWidth:14,data:YEARS.map(y=>+fn(g(c.t,y)).toFixed(4)),itemStyle:{color:p=>p.value<0?c.c+'88':grad(c.c),borderRadius:3,shadowBlur:8,shadowColor:c.c+'66'}}))},true);
+ if(!s.length)charts[id].setOption({graphic:[{type:'text',left:'center',top:'middle',style:{text:'Garuda Indonesia tidak ditampilkan pada grafik ini',fill:'#9b99c2',font:'12px Inter'}}]});
+}
+function drawBs(){
+ const s=sel(),y=st.year;
+ charts.c_bs.setOption({...base,legend:{...LEG,data:['Liabilitas','Ekuitas']},tooltip:{...TT,formatter:p=>{const c=C_BY_NAME[p[0].axisValue],d=g(c.t,y);return `<b>${esc(c.n)} ${y}</b><br>${dot('#FF6B8B')}Liabilitas: <b>${rp(d.l)}</b><br>${dot('#4DE3FF')}Ekuitas: <b style="color:${d.e<0?'#ff4d6d':'#ecebff'}">${rp(d.e)}</b><br>Total aset: <b>${rp(d.a)}</b>`}},
+  grid:{...GRID,right:16},yAxis:{type:'category',data:s.map(c=>c.n),inverse:true,...AX,axisLabel:{...AX.axisLabel,formatter:v=>C_BY_NAME[v].t}},xAxis:{type:'value',...AX,axisLabel:{...AX.axisLabel,formatter:v=>v+' T'}},
+  series:[{name:'Liabilitas',type:'bar',stack:'b',barMaxWidth:18,data:s.map(c=>+T(g(c.t,y).l).toFixed(2)),itemStyle:{color:gradH('#FF6B8B'),borderColor:'#111120',borderWidth:1,shadowBlur:10,shadowColor:'#ff6b8b66'}},
+   {name:'Ekuitas',type:'bar',stack:'b',barMaxWidth:18,data:s.map(c=>+T(g(c.t,y).e).toFixed(2)),itemStyle:{color:gradH('#4DE3FF'),borderColor:'#111120',borderWidth:1,borderRadius:[0,4,4,0],shadowBlur:10,shadowColor:'#4de3ff66'}}]},true);
+}
+function drawDer(){
+ const s=sel().filter(c=>c.t!=='GIAA');
+ charts.c_der.setOption({...base,legend:{...LEG,data:s.map(c=>c.sn)},tooltip:{...TT,axisPointer:{type:'line',lineStyle:{color:'#ffffff44'}},formatter:p=>`<b>${p[0].axisValue}</b><br>`+p.map(x=>`${dot(C[x.seriesId].c)}${esc(x.seriesName)}: <b>${nf(x.value,2)}x</b>`).join('<br>')},
+  grid:{...GRID,right:40},xAxis:{type:'category',data:YEARS,boundaryGap:false,...AX},yAxis:{type:'value',...AX,axisLabel:{...AX.axisLabel,formatter:v=>v+'x'}},
+  series:s.map(c=>({id:c.t,name:c.sn,type:'line',smooth:.3,symbolSize:7,data:YEARS.map(y=>+(g(c.t,y).l/g(c.t,y).e).toFixed(2)),lineStyle:{width:2.2,color:c.c,shadowBlur:10,shadowColor:c.c},itemStyle:{color:c.c,borderColor:'#111120',borderWidth:2},
+   areaStyle:{color:LG(0,0,0,1,[{offset:0,color:c.c+'33'},{offset:1,color:c.c+'00'}])},endLabel:{show:true,formatter:p=>nf(p.value,2)+'x',color:c.c,fontWeight:600,fontSize:10}}))},true);
+ if(!s.length)charts.c_der.setOption({graphic:[{type:'text',left:'center',top:'middle',style:{text:'Garuda Indonesia tidak ditampilkan pada grafik ini',fill:'#9b99c2',font:'12px Inter'}}]});
+}
+function drawKurs(){
+ const cats=KURS.map(k=>`${k[1]} ${k[0]}`);
+ charts.c_kurs.setOption({...base,legend:{...LEG,data:['Kurs rata-rata','Kurs akhir']},tooltip:{...TT,axisPointer:{type:'line',lineStyle:{color:'#ffffff44'}},formatter:p=>`<b>${p[0].axisValue}</b><br>`+p.map(x=>`${dot(x.seriesIndex?'#FFD23F':'#B49BFF')}${x.seriesName}: <b>Rp${nf(x.value,0)}</b>`).join('<br>')},
+  grid:GRID,xAxis:{type:'category',data:cats,boundaryGap:false,...AX,axisLabel:{...AX.axisLabel,interval:3,formatter:v=>v.split(' ')[1]}},yAxis:{type:'value',min:13500,...AX,axisLabel:{...AX.axisLabel,formatter:v=>nf(v,0)}},
+  series:[{name:'Kurs rata-rata',type:'line',smooth:.3,symbol:'none',data:KURS.map(k=>k[3]),lineStyle:{width:2.6,color:'#B49BFF',shadowBlur:12,shadowColor:'#8060ff'},areaStyle:{color:LG(0,0,0,1,[{offset:0,color:'rgba(128,96,255,.35)'},{offset:1,color:'rgba(128,96,255,0)'}])}},
+   {name:'Kurs akhir',type:'line',smooth:.3,symbol:'circle',symbolSize:5,data:KURS.map(k=>k[2]),lineStyle:{width:1.8,color:'#FFD23F',type:'dashed'},itemStyle:{color:'#FFD23F'}}]},true);
+}
+function drawFx(){
+ const usd=(t,y)=>rec.filter(r=>r.t===t&&r.y===y).reduce((x,r)=>x+r.rev/K[r.y+r.q].avg,0);
+ const s=sel().filter(c=>c.t==='GIAA'||c.t==='SMDR'),series=[];
+ s.forEach(c=>{const b1=g(c.t,2021).rev,b2=usd(c.t,2021);
+  series.push({id:c.t+'r',name:`${c.n.split(' ')[0]} (Rp)`,type:'line',smooth:.3,symbolSize:6,data:YEARS.map(y=>+(g(c.t,y).rev/b1*100).toFixed(1)),lineStyle:{width:2.6,color:c.c,shadowBlur:10,shadowColor:c.c},itemStyle:{color:c.c}});
+  series.push({id:c.t+'u',name:`${c.n.split(' ')[0]} (USD)`,type:'line',smooth:.3,symbolSize:5,data:YEARS.map(y=>+(usd(c.t,y)/b2*100).toFixed(1)),lineStyle:{width:1.8,color:c.c,type:'dashed'},itemStyle:{color:c.c}})});
+ charts.c_fx.setOption({...base,legend:{...LEG},tooltip:{...TT,axisPointer:{type:'line',lineStyle:{color:'#ffffff44'}},formatter:p=>`<b>${p[0].axisValue}</b><br>`+p.map(x=>{const t=x.seriesId.slice(0,4),u=x.seriesId.endsWith('u'),y=+x.axisValue;const raw=u?`US$${nf(usd(t,y)/1e3,2)} miliar`:rp(g(t,y).rev);return `${dot(C[t].c)}${esc(x.seriesName)}: <b>${nf(x.value,0)}</b> · ${raw}`}).join('<br>')},
+  grid:GRID,xAxis:{type:'category',data:YEARS,boundaryGap:false,...AX},yAxis:{type:'value',...AX},series},true);
+ if(!s.length)charts.c_fx.setOption({graphic:[{type:'text',left:'center',top:'middle',style:{text:'Pilih Garuda Indonesia atau Samudera Indonesia pada filter',fill:'#9b99c2',font:'12px Inter'}}]});
+}
+function spark(vals,c){const w=110,h=30,mn=Math.min(...vals),mx=Math.max(...vals),sx=i=>i*(w/(vals.length-1)),sy=v=>h-3-(mx===mn?.5:(v-mn)/(mx-mn))*(h-6);
+ const pts=vals.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${sx(vals.length-1)}" cy="${sy(vals[vals.length-1])}" r="3" fill="${c}"/></svg>`}
+
+function drawKpi(){
+ const s=sel(),y=st.year,sum=(yy,f)=>s.reduce((x,c)=>x+((A[c.t+yy]||{})[f]??0),0);
+ const rev=yy=>sum(yy,'rev'),ni=yy=>sum(yy,'ni'),nm=yy=>rev(yy)?ni(yy)/rev(yy):0,as=yy=>sum(yy,'a'),kx=yy=>(K[yy+'Q4']||{end:0}).end;
+ const has=y>2021,first='<span class="flat">Tahun awal data</span>';
+ const dl=(a,b,isPct)=>{if(!has)return first;if(isPct){const d=(a-b)*100;return `<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${nf(Math.abs(d),2)} poin dibanding ${y-1}</span>`}
+  const d=b?(a-b)/Math.abs(b):0;return `<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${nf(Math.abs(d)*100,1)}% dibanding ${y-1}</span>`};
+ const items=[['Total pendapatan',rp(rev(y)),dl(rev(y),rev(y-1)),YEARS.map(rev),'#00AFC9','n_growth','-8deg'],
+  ['Laba (rugi) bersih',rp(ni(y)),has?(()=>{const d=ni(y)-ni(y-1);return `<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${rp(Math.abs(d))} dibanding ${y-1}</span>`})():first,YEARS.map(ni),ni(y)<0?'#FF4D6D':'#22E1A8','bars','7deg'],
+  ['Margin laba bersih',pct(nm(y)),dl(nm(y),nm(y-1),true),YEARS.map(nm),'#FFD23F','donut','-6deg'],
+  ['Total aset akhir tahun',rp(as(y)),dl(as(y),as(y-1)),YEARS.map(as),'#8060FF','warehouse','6deg'],
+  ['Kurs akhir USD/IDR',`Rp${nf(kx(y),0)}`,has?(()=>{const d=(kx(y)-kx(y-1))/kx(y-1);return `<span class="${d>0?'dn':'up'}">${d>0?'▲':'▼'} ${nf(Math.abs(d)*100,1)}% (rupiah ${d>0?'melemah':'menguat'})</span>`})():first,YEARS.map(kx),'#EE6A12','n_globe','-9deg']];
+ const who=s.length===CO.length?'5 emiten':s.map(c=>c.t).join(', ');
+ document.getElementById('kpis').innerHTML=items.map(([k,v,d,sp,c,img,r],i)=>`<div class="kpi" style="--g:${c}"><img class="stk" src="stickers/${img}.png" alt="" aria-hidden="true" style="--r:${r}"><div class="k">${k} ${y}${i<4?' · '+who:''}</div><div class="v">${v}</div><div class="d">${d}</div>${spark(sp,c)}</div>`).join('');
+ document.querySelectorAll('.yrlbl').forEach(e=>e.textContent=y);
+}
+function drawProfiles(){
+ const y=st.year;
+ document.getElementById('profiles').innerHTML=CO.map(c=>{const d=g(c.t,y);return `<div class="pr" style="--c:${c.c}"><img src="logos/${c.logo}.png" alt="${esc(c.n)}"><div><h3>${esc(c.full)}</h3><div class="sg">${esc(c.seg)}</div></div>
+  <dl><dt>Pendapatan</dt><dd>${rp(d.rev)}</dd><dt>Laba bersih</dt><dd style="color:${d.ni<0?'#ff4d6d':'#22e1a8'}">${rp(d.ni)}</dd><dt>DER</dt><dd>${nf(d.l/d.e,2)}x</dd></dl></div>`}).join('');
+}
+function drawTable(){
+ const h=['Perusahaan','Tahun','Pendapatan','Laba bersih','Total aset','Liabilitas','Ekuitas','Margin bersih','ROA','ROE','DER'];
+ let html='<caption>Data tahunan (Rp juta, kecuali rasio)</caption><thead><tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+ for(const c of CO)for(const y of YEARS){const d=g(c.t,y);html+=`<tr><td>${esc(c.n)}</td><td>${y}</td><td>${nf(d.rev,0)}</td><td>${nf(d.ni,0)}</td><td>${nf(d.a,0)}</td><td>${nf(d.l,0)}</td><td>${nf(d.e,0)}</td><td>${pct(d.ni/d.rev)}</td><td>${pct(d.ni/d.a)}</td><td>${pct(d.ni/d.e)}</td><td>${nf(d.l/d.e,2)}</td></tr>`}
+ document.getElementById('tbl').innerHTML=html+'</tbody>';
+}
+function drawAll(){drawKpi();drawRev();drawShare();drawNi();drawIdx();drawMargin();drawHeat();
+ ratioBars('c_roa',d=>d.ni/d.a);ratioBars('c_roe',d=>d.ni/d.e);drawBs();drawDer();drawKurs();drawFx();drawProfiles()}
+
+/* filters */
+const chipBox=document.getElementById('chips'),yrBox=document.getElementById('years');
+chipBox.innerHTML=CO.map(c=>`<button type="button" class="chip" style="--c:${c.c}" data-t="${c.t}" aria-pressed="true"><i></i>${esc(c.n)}</button>`).join('');
+yrBox.innerHTML=YEARS.map(y=>`<button type="button" class="yr" data-y="${y}" aria-pressed="${y===st.year}">${y}</button>`).join('');
+chipBox.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;
+ if(st.sel.has(t)){if(st.sel.size===1)return;st.sel.delete(t)}else st.sel.add(t);b.setAttribute('aria-pressed',st.sel.has(t));drawAll()});
+yrBox.addEventListener('click',e=>{const b=e.target.closest('.yr');if(!b)return;st.year=+b.dataset.y;yrBox.querySelectorAll('.yr').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.y===st.year));drawAll()});
+document.getElementById('reset').addEventListener('click',()=>{st.sel=new Set(CO.map(c=>c.t));st.year=2025;st.noG=false;
+ chipBox.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','true'));yrBox.querySelectorAll('.yr').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.y===2025));
+ document.querySelectorAll('.seg[data-for=ni] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='all'));drawAll()});
+
+/* tile view toggles */
+document.querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(seg.dataset.for==='ni'){st.noG=b.dataset.v==='noG';drawNi();return}
+ const pb=seg.closest('.pn').querySelector('.pb');pb.querySelectorAll('.ch').forEach(ch=>ch.classList.toggle('off',ch.id!==b.dataset.v));
+ const c=charts[b.dataset.v];if(c)c.resize()}));
+
+/* dialog & fullscreen */
+const dlgData=document.getElementById('dlgData');
+document.getElementById('openData').addEventListener('click',()=>{if(dlgData.showModal)dlgData.showModal();else dlgData.setAttribute('open','')});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+dlgData.addEventListener('click',e=>{if(e.target===dlgData)dlgData.close()});
+document.getElementById('fs').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
+
+/* company profile videos: designed previews that open YouTube */
+const VID={GIAA:['Garuda Indonesia – Company Profile','Garuda Indonesia','n_plane','-8deg'],SMDR:['Samudera Indonesia Milestone','Samudera Indonesia','n_ship','6deg'],
+ BIRD:['Bluebird Company Profile 2024','Oris Pictures','van','-6deg'],ASSA:['ASSA Company Profile Video 2023','ASSA Group','n_truck','7deg'],IMJS:['PT Indomobil Multi Jasa Tbk – Company Profile Video','Indomobil Finance','n_forklift','-7deg']};
+let curVid='GIAA';
+const EMBED=/(^|\.)github\.io$/.test(location.hostname)||location.hostname==='localhost';
+const ytId=u=>u.split('v=')[1];
+function drawVid(){const c=C[curVid],[title,ch,art,r]=VID[curVid],f=document.getElementById('feat');
+ if(EMBED){f.removeAttribute('href');f.style.setProperty('--c',c.c);f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(c.yt)}?rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+  document.querySelectorAll('#yt button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===curVid));return}
+ f.href=c.yt;f.style.setProperty('--c',c.c);f.setAttribute('aria-label',`Putar video ${title} di YouTube`);
+ f.innerHTML=`<img class="lg" src="logos/${c.logo}.png" alt=""><img class="art" src="stickers/${art}.png" alt="" style="--r:${r}"><span class="pl" aria-hidden="true"></span><span class="cap"><h3>${esc(title)}</h3><p>${esc(ch)} · Klik untuk memutar di YouTube</p></span>`;
+ document.querySelectorAll('#yt button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===curVid))}
+document.getElementById('yt').innerHTML=CO.map(c=>`<button type="button" role="tab" data-t="${c.t}" style="--c:${c.c}" aria-label="Video ${esc(c.n)}"><img src="logos/${c.logo}.png" alt=""><img class="mi" src="stickers/${VID[c.t][2]}.png" alt="" style="--r:${VID[c.t][3]}"><b>${esc(c.sn)}</b></button>`).join('');
+if(EMBED)document.querySelectorAll('#yt button').forEach(b=>{b.style.background=`center/cover url(https://i.ytimg.com/vi/${ytId(C[b.dataset.t].yt)}/mqdefault.jpg)`;b.querySelector('.mi').remove()});
+document.getElementById('yt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curVid=b.dataset.t;drawVid()});
+drawVid();
+
+/* fit the 2400x1350 board to the screen; reflow on narrow screens */
+const stage=document.getElementById('stage'),board=document.getElementById('board');
+function fit(){
+ if(innerWidth<1100){document.body.classList.add('flow');board.style.transform='';board.style.left='';stage.style.height='';return}
+ document.body.classList.remove('flow');
+ const s=Math.min(innerWidth/2400,innerHeight/1350);
+ board.style.transform=`scale(${s})`;board.style.left=Math.max(0,(innerWidth-2400*s)/2)+'px';stage.style.height=Math.max(innerHeight,1350*s)+'px';
+}
+addEventListener('resize',fit);fit();
+drawTable();drawAll();
+}
+</script>
+<style>
+.flow #board{position:static;width:auto;height:auto;transform:none;padding:16px}
+.flow .hd{height:auto;flex-direction:column;align-items:flex-start}
+.flow .hd h1{font-size:28px}
+.flow .brand{align-items:flex-start}
+.flow .logos,.flow .stks{flex-wrap:wrap;height:auto}
+.flow .bar{height:auto}
+.flow .chips,.flow .years{flex-wrap:wrap}
+.flow .body{grid-template-columns:minmax(0,1fr)}
+.flow .kpis{height:auto;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:14px}
+.flow .kpi{min-height:104px}
+.flow .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.flow .pn.wide{grid-column:auto}
+.flow .pb{height:300px}
+.flow .pn.wide .pb{grid-template-columns:minmax(0,1fr);height:auto}
+.flow .pn.wide .pb>.ch{height:300px}
+.flow .sr{flex-wrap:wrap}
+.flow .yt{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.flow .pr{grid-template-columns:72px minmax(0,1fr)}
+.flow .pr img{width:72px}
+.flow .pr dl{grid-column:1/-1}
+.flow .concl{height:auto;padding:14px;flex-wrap:wrap}
+</style>
+</body>
+</html>
